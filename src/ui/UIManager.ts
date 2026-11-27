@@ -107,10 +107,12 @@ export class UIManager {
     this.buildDOM();
     this.bindEvents();
 
-    // Check touch capability
+    // Check touch capability (only auto-enable on genuine coarse-pointer mobile screens to avoid false positives on Windows desktop touch monitors)
     if (
       typeof window !== 'undefined' &&
-      ('ontouchstart' in window || navigator.maxTouchPoints > 0)
+      window.matchMedia &&
+      window.matchMedia('(pointer: coarse)').matches &&
+      window.innerWidth <= 960
     ) {
       this.setMobileControlsVisible(true);
     }
